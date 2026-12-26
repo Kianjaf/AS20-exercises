@@ -26,6 +26,6 @@ echo -e "\n${GREEN}[+] HARDWARE (CPU & RAM)${XX}"
 lscpu | grep "Model name"
 free -h
 
-#3
-
-
+#3. Network  
+echo -e "\n${GREEN}[+] NETWORK (IP & DATA)${XX}"
+ip a | grep "inet " 
