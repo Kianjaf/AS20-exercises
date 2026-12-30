@@ -1,55 +1,55 @@
-# 2-mini-hash — Generera och knäck MD5-hashar
+# 2-mini-hash: Generate and crack MD5 hashes
 
-En liten övning i lösenordssäkerhet: vi genererar slumpmässiga numeriska
-lösenord, hashar dem med MD5 och knäcker sedan hasharna igen med **Hashcat**.
+A small exercise in password security: we generate random numeric passwords,
+hash them with MD5 and then crack the hashes again with **Hashcat**.
 
-> ⚠️ **Endast i utbildningssyfte.** MD5 är kryptografiskt osäkert och ska
-> aldrig användas för att lagra riktiga lösenord. Kör bara mot hashar du
-> själv äger.
+> ⚠️ **For educational purposes only.** MD5 is cryptographically broken and
+> should never be used to store real passwords. Only run this against hashes
+> you own.
 
 ---
 
-## Filer i mappen
+## Files in this folder
 
-| Fil | Vad den gör |
+| File | What it does |
 | --- | --- |
-| `safe-hash.py` | Genererar 10 st slumpmässiga 11-siffriga lösenord och skriver ut deras MD5-hashar (en per rad). |
-| `my_passwords.txt` | De 10 MD5-hasharna som ska knäckas. |
-| `crack-hash.sh` | Kör Hashcat (mask-attack på 11 siffror) och visar de knäckta lösenorden. |
-| `pwdned.png` | Skärmdump av de knäckta lösenorden (se nedan). |
+| `safe-hash.py` | Generates 10 random 11-digit passwords and prints their MD5 hashes (one per line). |
+| `my_passwords.txt` | The 10 MD5 hashes to crack. |
+| `crack-hash.sh` | Runs Hashcat (mask attack on 11 digits) and shows the cracked passwords. |
+| `pwdned.png` | Screenshot of the cracked passwords (see below). |
 
 ---
 
-## Så här gör du
+## How to run it
 
-1. **Generera hashar** (valfritt — `my_passwords.txt` finns redan):
+1. **Generate hashes** (optional, `my_passwords.txt` already exists):
    ```bash
    ./safe-hash.py > my_passwords.txt
    ```
-2. **Knäck hasharna** med mask-attack (11 siffror):
+2. **Crack the hashes** with a mask attack (11 digits):
    ```bash
    ./crack-hash.sh
    ```
-3. **Visa de knäckta lösenorden** direkt från Hashcats potfile:
+3. **Show the cracked passwords** directly from Hashcat's potfile:
    ```bash
    hashcat -m 0 my_passwords.txt --show --force
    ```
-   | Flagga | Betyder |
+   | Flag | Meaning |
    | --- | --- |
-   | `-m 0` | Hash-typ = MD5 |
-   | `--show` | Visa redan knäckta lösenord (hash:lösenord) |
-   | `--force` | Ignorera varningar (t.ex. i en VM) |
+   | `-m 0` | Hash type = MD5 |
+   | `--show` | Show already cracked passwords (hash:password) |
+   | `--force` | Ignore warnings (e.g. in a VM) |
 
 ---
 
-## Resultat
+## Result
 
-Utskriften från `hashcat -m 0 my_passwords.txt --show --force` — varje rad är
-`hash:lösenord`:
+Output from `hashcat -m 0 my_passwords.txt --show --force`, where each line is
+`hash:password`:
 
-![Knäckta lösenord från Hashcat](pwdned.png)
+![Cracked passwords from Hashcat](pwdned.png)
 
-> 💡 Att 11-siffriga lösenord går att knäcka så snabbt visar varför riktiga
-> lösenord behöver vara **längre, slumpmässiga och innehålla fler teckentyper**
-> än bara siffror — och lagras med en långsam, saltad algoritm (t.ex. bcrypt),
-> inte MD5.
+> 💡 The fact that 11-digit passwords can be cracked this quickly shows why real
+> passwords need to be **longer, random and contain more character types** than
+> just digits, and be stored with a slow, salted algorithm (e.g. bcrypt), not
+> MD5.
