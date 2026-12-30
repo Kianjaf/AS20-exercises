@@ -53,3 +53,14 @@ Output from `hashcat -m 0 my_passwords.txt --show --force`, where each line is
 > passwords need to be **longer, random and contain more character types** than
 > just digits, and be stored with a slow, salted algorithm (e.g. bcrypt), not
 > MD5.
+
+
+---
+
+## Pwned by my partner
+
+My partner forked this repo and cracked all 10 of my MD5 hashes with Hashcat (`Recovered: 10/10`).
+
+**Pwned! All 10 password hashes cracked!**
+
+![Pwned](pwned.png)
