@@ -5,7 +5,7 @@ exec > >(tee data.txt) #Saving output
 # This script collects system information (RECON-SCRIPT)
 #
 # Author: Kian Jafari
-# Last Update: 2026-12-26Må
+# Last Update: 2026-12-30
 
 # Color codes for cleaner output
 GREEN='\033[0;32m'
@@ -68,3 +68,18 @@ echo "Searching, please wait a bit...">&2
 find / -perm -4000 -type f 2>/dev/null
 sleep 0.5
 echo "The search is done above are the results">&2
+
+#6. Privilege escalation checks
+# Source: both commands below are taken from linpeas.sh (PEASS-ng)
+# https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
+echo -e "\n${GREEN}[+] PRIVILEGE ESCALATION CHECKS (FROM LINPEAS)${XX}"
+
+# From linpeas.sh: sudo -n -l
+# Lists what the current user may run with sudo. -n = never ask for a password
+echo -e "\n${PURPLE}[*] --- SUDO RULES FOR CURRENT USER ---${XX}"
+sudo -n -l 2>/dev/null || echo "No sudo rules shown (a password is required or sudo is not allowed)"
+
+# From linpeas.sh: getcap -r / 2>/dev/null
+# Lists files with capabilities, which give a program some of root's powers
+echo -e "\n${PURPLE}[*] --- FILES WITH CAPABILITIES ---${XX}"
+getcap -r / 2>/dev/null
